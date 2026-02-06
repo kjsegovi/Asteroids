@@ -1,4 +1,5 @@
 import pygame
+import math
 
 class CircleShape(pygame.sprite.Sprite):
     def __init__(self, x, y, radius):
@@ -16,3 +17,9 @@ class CircleShape(pygame.sprite.Sprite):
 
     def update(self, dt):
         pass
+
+    def collides_with(self, other):
+        distance = self.position.distance_to(other.position)
+        if other.radius + self.radius > distance:
+            return True
+        return False
